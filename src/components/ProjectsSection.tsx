@@ -1,185 +1,217 @@
-import React, { useEffect, useState } from 'react';
-import { X, ChevronLeft, ChevronRight, Expand, Play } from 'lucide-react';
+import { THUMBNAILS, VIDEOS, Thumbnail } from '../work';
+import { VideoTile } from './WorkTiles';
+import React, { useRef, useState } from 'react';
+import { useScroll } from 'framer-motion';
 import { FadeIn } from './FadeIn';
-import { THUMBNAILS, VIDEOS } from '../work';
+import { ProjectCard } from './ProjectCard';
+import { ProjectItem } from '../types';
+import { X, Sparkles } from 'lucide-react';
 
-type Active = { kind: 'image' | 'video'; index: number } | null;
-
-const GroupTitle: React.FC<{ title: string; count: number }> = ({ title, count }) => (
-  <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#D7E2EA]/15 pb-4">
-    <h3 className="text-2xl sm:text-4xl font-medium uppercase tracking-wide">{title}</h3>
-    <span className="text-xs uppercase tracking-widest text-[#D7E2EA]/50">
-      {count} {count === 1 ? 'piece' : 'pieces'}
-    </span>
-  </div>
-);
-
-const Caption: React.FC<{ title: string; style: string }> = ({ title, style }) => (
-  <span className="block px-1 pt-4">
-    <span className="block text-lg sm:text-xl font-medium uppercase tracking-wide">{title}</span>
-    <span className="block text-xs uppercase tracking-widest text-[#D7E2EA]/50">{style}</span>
-  </span>
-);
+const PROJECTS: ProjectItem[] = [
+  {
+    id: 'Video Editing page',
+    number: '01',
+    name: 'Video Editing page',
+    category: 'Personal',
+    type: 'Short-form video edits.',
+    work: 'video',
+  },
+  {
+    id: 'Website Design',
+    number: '02',
+    name: 'Website Design',
+    category: 'Personal',
+    type: 'Designing a website for a client with a modern and clean design.',
+    liveUrl: 'https://aura-identity.space',
+    col1Image1:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
+    col1Image2:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
+    col2Image:
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+  },
+  {
+    id: 'Thumbnail design',
+    number: '03',
+    name: 'Thumbnail design',
+    category: 'Personal',
+    type: 'Catchy and attractive thumbnail designs.',
+    work: 'thumbnail',
+  },
+];
 
 export const ProjectsSection: React.FC = () => {
-  const [active, setActive] = useState<Active>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  const step = (dir: number) =>
-    setActive((a) =>
-      a && a.kind === 'image'
-        ? { ...a, index: (a.index + dir + THUMBNAILS.length) % THUMBNAILS.length }
-        : a,
-    );
+  const [zoomed, setZoomed] = useState<Thumbnail | null>(null);
 
-  // Keyboard controls and page scroll lock while the viewer is open
-  const isOpen = active !== null;
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActive(null);
-      if (e.key === 'ArrowLeft') step(-1);
-      if (e.key === 'ArrowRight') step(1);
-    };
-    window.addEventListener('keydown', onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [isOpen]);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
 
-  const item = active
-    ? active.kind === 'image'
-      ? THUMBNAILS[active.index]
-      : VIDEOS[active.index]
-    : null;
+  const totalCards = PROJECTS.length;
 
   return (
     <section
       id="projects"
-      className="relative z-10 w-full bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 px-5 sm:px-8 md:px-10 pt-20 sm:pt-24 md:pt-32 pb-24"
+      ref={containerRef}
+      className="relative z-10 w-full bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 px-5 sm:px-8 md:px-10 pt-20 sm:pt-24 md:pt-32 pb-32"
     >
       <div className="max-w-6xl mx-auto w-full">
+        {/* Heading: "Project" (singular) using .hero-heading gradient */}
         <FadeIn delay={0} y={40} className="w-full text-center">
           <h2
-            className="hero-heading font-black uppercase text-center leading-none tracking-tight mb-16 sm:mb-20"
+            className="hero-heading font-black uppercase text-center leading-none tracking-tight mb-16 sm:mb-20 md:mb-28"
             style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
           >
-            Projects
+            Project
           </h2>
         </FadeIn>
 
-        <GroupTitle title="Thumbnail Design" count={THUMBNAILS.length} />
-        <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
-          {THUMBNAILS.map((t, i) => (
-            <FadeIn key={t.title} y={30} delay={(i % 2) * 0.1}>
-              <button
-                type="button"
-                onClick={() => setActive({ kind: 'image', index: i })}
-                className="group block w-full text-left cursor-pointer"
-                aria-label={`View ${t.title} thumbnail`}
-              >
-                <span className="relative block aspect-video overflow-hidden rounded-2xl border border-white/10 bg-[#181818] transition-colors group-hover:border-[#D7E2EA]/60">
-                  <img
-                    src={t.src}
-                    alt={`${t.title} thumbnail`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute bottom-3 right-3 rounded-full bg-black/70 p-2.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                    <Expand size={16} />
-                  </span>
-                </span>
-                <Caption title={t.title} style={t.style} />
-              </button>
-            </FadeIn>
-          ))}
+        {/* 3 Sticky-Stacking Project Cards */}
+        <div className="flex flex-col gap-12 sm:gap-16 pb-20">
+          {PROJECTS.map((project, index) => {
+            // Scale calculation: targetScale = 1 - (totalCards - 1 - index) * 0.03
+            const targetScale = 1 - (totalCards - 1 - index) * 0.03;
+            const rangeStart = index * 0.25;
+            const rangeEnd = 1;
+
+            return (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                totalCards={totalCards}
+                progress={scrollYProgress}
+                range={[rangeStart, rangeEnd]}
+                targetScale={targetScale}
+                onLiveProjectClick={(p) => setSelectedProject(p)}
+                onThumbnailClick={setZoomed}
+              />
+            );
+          })}
         </div>
 
-        {VIDEOS.length > 0 && (
-          <div className="mt-24">
-            <GroupTitle title="Video Editing" count={VIDEOS.length} />
-            <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start sm:justify-center">
-              {VIDEOS.map((v, i) => (
-                <button
-                  key={v.file}
-                  type="button"
-                  onClick={() => setActive({ kind: 'video', index: i })}
-                  className="group block w-full max-w-[340px] text-left cursor-pointer"
-                  aria-label={`Play ${v.title}`}
-                >
-                  <span className="relative block aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black group-hover:border-[#D7E2EA]/60">
-                    {/* #t=1 shows the frame at 1 second as the cover */}
-                    <video
-                      src={`${v.src}#t=1`}
-                      preload="metadata"
-                      muted
-                      playsInline
-                      className="pointer-events-none h-full w-full object-cover"
-                    />
-                    <span className="absolute inset-0 flex items-center justify-center">
-                      <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#D7E2EA] bg-black/50 transition-transform group-hover:scale-110">
-                        <Play size={24} className="ml-1" fill="currentColor" />
-                      </span>
-                    </span>
-                  </span>
-                  <Caption title={v.title} style={v.style} />
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
-      {active && item && (
+      {/* Project Detail / Live View Modal */}
+      {selectedProject && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+          <div
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 bg-black/85 backdrop-blur-md"
+          />
+          <div className="relative z-10 w-full max-w-4xl rounded-[32px] sm:rounded-[40px] border-2 border-[#D7E2EA] bg-[#101010] p-6 sm:p-8 text-[#D7E2EA] max-h-[90vh] overflow-y-auto">
+            <button
+              onClick={() => setSelectedProject(null)}
+              className="absolute top-6 right-6 p-2 rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+            >
+              <X size={24} />
+            </button>
+
+            <div className="flex items-center gap-3 mb-2">
+              <span className="font-light uppercase tracking-widest text-[#D7E2EA]/60 text-xs sm:text-sm">
+                {selectedProject.category} Case Study
+              </span>
+              <span className="text-white/30">•</span>
+              <span className="text-xs uppercase tracking-wider text-purple-300 font-mono">
+                Project {selectedProject.number}
+              </span>
+            </div>
+
+            <h3 className="text-3xl sm:text-4xl font-black uppercase text-white mb-2">
+              {selectedProject.name}
+            </h3>
+            <p className="text-sm sm:text-base text-[#D7E2EA]/70 mb-6 font-light">
+              {selectedProject.type}
+            </p>
+
+            {selectedProject.work === 'video' ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                {VIDEOS.map((v) => (
+                  <div key={v.title} className="relative aspect-square overflow-hidden rounded-2xl border border-white/10 bg-black">
+                    <VideoTile item={v} />
+                  </div>
+                ))}
+              </div>
+            ) : selectedProject.work === 'thumbnail' ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                {THUMBNAILS.map((t) => (
+                  <button
+                    key={t.title}
+                    type="button"
+                    onClick={() => setZoomed(t)}
+                    className="overflow-hidden rounded-2xl border border-white/10 cursor-pointer"
+                    aria-label={`Enlarge ${t.title}`}
+                  >
+                    <img src={t.src} alt={`${t.title} thumbnail`} className="w-full aspect-video object-cover" />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div className="rounded-2xl overflow-hidden border border-white/10">
+                  <img
+                    src={selectedProject.col1Image1}
+                    alt={selectedProject.name}
+                    className="w-full h-56 object-cover"
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden border border-white/10">
+                  <img
+                    src={selectedProject.col1Image2}
+                    alt={selectedProject.name}
+                    className="w-full h-56 object-cover"
+                  />
+                </div>
+                <div className="sm:col-span-2 rounded-2xl overflow-hidden border border-white/10">
+                  <img
+                    src={selectedProject.col2Image}
+                    alt={selectedProject.name}
+                    className="w-full h-80 object-cover"
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+              <div className="flex items-center gap-2 text-xs text-white/50 uppercase tracking-widest">
+                <Sparkles size={14} className="text-purple-400" />
+                <span>
+                  {selectedProject.work === 'video'
+                    ? 'Video Editing'
+                    : selectedProject.work === 'thumbnail'
+                      ? 'Thumbnail Design'
+                      : 'Website Design'}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                className="px-6 py-2.5 rounded-full border border-white/30 hover:border-white text-xs uppercase tracking-widest font-medium transition-colors"
+              >
+                Close Showcase
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full-size thumbnail */}
+      {zoomed && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-10"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-4 sm:p-10"
+          onClick={() => setZoomed(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={item.title}
+          aria-label={zoomed.title}
         >
-          <div onClick={() => setActive(null)} className="absolute inset-0 bg-black/95" />
-          <button
-            type="button"
-            onClick={() => setActive(null)}
-            className="absolute right-4 top-4 z-20 rounded-full bg-white/10 p-2 hover:bg-white/20"
-            aria-label="Close"
-          >
+          <button type="button" className="absolute right-4 top-4 rounded-full bg-white/10 p-2" aria-label="Close">
             <X size={24} />
           </button>
-
-          <figure className="relative z-10 flex max-h-full flex-col items-center">
-            {active.kind === 'image' ? (
-              <img
-                src={item.src}
-                alt={`${item.title} thumbnail`}
-                className="max-h-[75vh] w-auto max-w-full rounded-xl"
-              />
-            ) : (
-              <video
-                key={item.src}
-                src={item.src}
-                controls
-                autoPlay
-                playsInline
-                className="max-h-[78vh] max-w-full rounded-xl bg-black"
-              />
-            )}
-            <figcaption className="mt-4 flex items-center gap-4">
-              {active.kind === 'image' && (
-                <button type="button" onClick={() => step(-1)} aria-label="Previous thumbnail" className="rounded-full bg-white/10 p-2 hover:bg-white/20">
-                  <ChevronLeft size={20} />
-                </button>
-              )}
-              <span className="text-sm uppercase tracking-widest">{item.title}</span>
-              {active.kind === 'image' && (
-                <button type="button" onClick={() => step(1)} aria-label="Next thumbnail" className="rounded-full bg-white/10 p-2 hover:bg-white/20">
-                  <ChevronRight size={20} />
-                </button>
-              )}
-            </figcaption>
-          </figure>
+          <img src={zoomed.src} alt={`${zoomed.title} thumbnail`} className="max-h-full max-w-full rounded-xl" />
         </div>
       )}
     </section>
