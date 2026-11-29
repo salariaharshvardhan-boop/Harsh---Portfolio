@@ -29,7 +29,8 @@ const SERVICES: ServiceConfig[] = [
   {
     name: 'Video Editing',
     budgets: [
-      { value: '$10 - $100', label: '$10 – $100', hint: 'Short reels, shorts, simple cuts & captions' },
+      { value: '$5 - $10', label: '$5 – $10', hint: 'Short reels, shorts, simple cuts & captions' },
+      { value: '$10 - $100', label: '$10 – $100', hint: 'Long videos, simple cuts & captions' },
       { value: '$100 - $1,000', label: '$100 – $1,000', hint: 'Full YouTube videos, motion graphics, color grading' },
       { value: '$1,000 - $5,000', label: '$1,000 – $5,000', hint: 'Series, ad campaigns, brand videos with revisions' },
       { value: 'Enterprise', label: 'Enterprise (Custom)', hint: 'Ongoing retainers, large teams, high-volume content pipelines', enterprise: true },
@@ -38,19 +39,11 @@ const SERVICES: ServiceConfig[] = [
   {
     name: 'AI Video Generation',
     budgets: [
+      { value: '$5 - $10', label: '$5– $10', hint: '5-10 sec trending clip' },
       { value: '$10 - $100', label: '$10 – $100', hint: 'Single short AI clip or trending reel' },
       { value: '$100 - $1,000', label: '$100 – $1,000', hint: 'Multi-scene AI videos with voice, music & edits' },
       { value: '$1,000 - $5,000', label: '$1,000 – $5,000', hint: 'AI ad campaigns, branded series, custom workflows' },
       { value: 'Enterprise', label: 'Enterprise (Custom)', hint: 'Automated AI video pipelines, large-scale production', enterprise: true },
-    ],
-  },
-  {
-    name: 'Script Writing',
-    budgets: [
-      { value: '$10 - $100', label: '$10 – $100', hint: 'Short-form scripts, hooks & captions' },
-      { value: '$100 - $1,000', label: '$100 – $1,000', hint: 'Long-form YouTube scripts, ad & explainer scripts' },
-      { value: '$1,000 - $5,000', label: '$1,000 – $5,000', hint: 'Script packages, series, brand storytelling' },
-      { value: 'Enterprise', label: 'Enterprise (Custom)', hint: 'Content calendars, full creative direction, ongoing writing', enterprise: true },
     ],
   },
   {
