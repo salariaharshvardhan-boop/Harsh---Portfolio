@@ -9,7 +9,7 @@ interface AboutSectionProps {
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) => {
   const aboutBio =
-    "I'm Harshvardhan, a passionate AI enthusiast and creative video editor with 3–4 years of hands-on experience in AI tools, video editing, and digital creativity. I turn innovative ideas into engaging digital experiences by combining technology, creativity, and storytelling. My goal is simple: **Create. Innovate. Inspire.";
+    "I'm Harshvardhan, a passionate AI enthusiast and creative video editor with 3–4 years of hands-on experience in AI tools, video editing, and digital creativity. I turn innovative ideas into engaging digital experiences by combining technology, creativity, and storytelling. My goal is simple: Create. Innovate. Inspire.";
 
   return (
     <section
