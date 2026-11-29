@@ -20,16 +20,18 @@ export const THUMBNAILS: Thumbnail[] = [
   { title: 'Winter Arc', style: 'Challenge · Comparison', src: winterArc },
 ];
 
-// A video card appears only when its file exists in src/assets/videos.
-const files = import.meta.glob<string>('./assets/videos/*.mp4', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
+import bmwVideo from './assets/videos/bmw-edit.mp4';
+import damonVideo from './assets/videos/damon-edit.mp4';
+import bmwCover from './assets/videos/bmw-cover.webp';
+import damonCover from './assets/videos/damon-cover.webp';
 
-export const VIDEOS = [
-  { file: 'bmw-edit.mp4', title: 'BMW Edit', style: 'Automotive edit' },
-  { file: 'damon-edit.mp4', title: 'Damon Salvatore Edit', style: 'The Vampire Diaries · Fan edit' },
-]
-  .map((v) => ({ ...v, src: files[`./assets/videos/${v.file}`] }))
-  .filter((v) => Boolean(v.src));
+export interface VideoWork {
+  title: string;
+  src: string;
+  cover: string;
+}
+
+export const VIDEOS: VideoWork[] = [
+  { title: 'BMW Edit', src: bmwVideo, cover: bmwCover },
+  { title: 'Damon Salvatore Fan Edit', src: damonVideo, cover: damonCover },
+];
