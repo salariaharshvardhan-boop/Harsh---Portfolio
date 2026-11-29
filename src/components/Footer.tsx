@@ -19,7 +19,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick, onNavigate }) =>
           Have an Idea?
         </h3>
         <p className="text-sm sm:text-base md:text-lg font-light text-[#D7E2EA]/70 max-w-lg mb-8 leading-relaxed">
-          From concept sketches to high-end 3D visual campaigns, let&apos;s bring your next project to reality.
+          Need a video edited, a thumbnail designed or a website built? Tell me about it.
         </p>
 
         <div className="mb-14">

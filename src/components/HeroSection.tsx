@@ -17,7 +17,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   const navLinks = [
     { label: 'About', id: 'about' },
-    { label: 'Price', id: 'services' },
+    { label: 'Services', id: 'services' },
     { label: 'Projects', id: 'projects' },
     { label: 'Contact', id: 'contact', isContact: true },
   ];
