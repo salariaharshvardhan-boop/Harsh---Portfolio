@@ -58,6 +58,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[8vw] ">
             Hi, i&apos;m harshvardhan
           </h1>
+          {/* SEO + branding: visible "HVS Portfolio" tagline right under the H1 */}
+          <p className="mt-3 sm:mt-4 text-[#D7E2EA]/70 font-light uppercase tracking-[0.3em] text-[0.65rem] sm:text-xs md:text-sm">
+            HVS Portfolio &middot; Video Editor &amp; Thumbnail Designer
+          </p>
         </FadeIn>
       </div>
 
@@ -73,7 +77,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] select-none flex items-end justify-center pointer-events-auto">
               <img
                 src={portraitUrl}
-                alt="Harshvardhan - Creator"
+                alt="Harshvardhan Salaria (HVS) - video editor and thumbnail designer"
                 className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
                 loading="eager"
                 draggable={false}

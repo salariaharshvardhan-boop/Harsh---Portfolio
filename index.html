@@ -3,19 +3,85 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Harshvardhan Salaria | Video Editor &amp; Thumbnail Designer</title>
-    <meta name="description" content="Portfolio landing page for Harshvardhan, a video editor and thumbnail designer." />
-    <meta property="og:title" content="Harshvardhan Salaria" />
-    <meta property="og:description" content="Portfolio landing page for Harshvardhan, a video editor and thumbnail designer." />
+
+    <title>HVS Portfolio | Harshvardhan Salaria – Video Editor &amp; Thumbnail Designer</title>
+    <meta name="description" content="HVS portfolio of Harshvardhan Salaria: video editing, AI video generation, thumbnail design and website design projects. See my work and get in touch." />
+    <meta name="author" content="Harshvardhan Salaria" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://hvsportfolio.site/" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="HVS Portfolio" />
+    <meta property="og:title" content="HVS Portfolio | Harshvardhan Salaria" />
+    <meta property="og:description" content="Video editing, AI video generation, thumbnail design and website design by Harshvardhan Salaria (HVS)." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hvsportfolio.site/" />
+    <!-- TODO: add a 1200x630 image at public/og-image.png -->
+    <meta property="og:image" content="https://hvsportfolio.site/og-image.png" />
+
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HVS Portfolio | Harshvardhan Salaria" />
+    <meta name="twitter:description" content="Video editing, AI video generation, thumbnail design and website design by Harshvardhan Salaria (HVS)." />
+    <meta name="twitter:image" content="https://hvsportfolio.site/og-image.png" />
+
+    <!-- TODO: add a favicon at public/favicon.png -->
+    <link rel="icon" href="/favicon.png" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://hvsportfolio.site/#website",
+            "url": "https://hvsportfolio.site/",
+            "name": "HVS Portfolio",
+            "alternateName": ["HVS Portfolio", "Harshvardhan Salaria Portfolio"],
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://hvsportfolio.site/#person",
+            "name": "Harshvardhan Salaria",
+            "alternateName": "HVS",
+            "url": "https://hvsportfolio.site/",
+            "jobTitle": "Video Editor & Thumbnail Designer",
+            "description": "Video editor, AI video creator, thumbnail designer and web designer.",
+            "sameAs": [
+              "https://www.youtube.com/@hvs_thenics",
+              "https://www.instagram.com/hvsthenics/"
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
   </head>
   <body style="background-color: #0C0C0C; color: #D7E2EA;">
     <div id="root"></div>
+
+    <!-- Static fallback content so crawlers see real text before JavaScript runs -->
+    <noscript>
+      <h1>HVS Portfolio – Harshvardhan Salaria</h1>
+      <p>HVS (Harshvardhan Salaria) is a video editor and thumbnail designer with 3–4 years of experience in AI tools, video editing and digital creativity.</p>
+      <h2>Services</h2>
+      <ul>
+        <li>Video Editing</li>
+        <li>AI Video Generation</li>
+        <li>Thumbnail Design</li>
+        <li>Website Design</li>
+      </ul>
+      <p>
+        <a href="https://www.youtube.com/@hvs_thenics">YouTube</a> ·
+        <a href="https://www.instagram.com/hvsthenics/">Instagram</a>
+      </p>
+    </noscript>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
