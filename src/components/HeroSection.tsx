@@ -60,7 +60,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </h1>
           {/* SEO + branding: visible "HVS Portfolio" tagline right under the H1 */}
           <p className="mt-3 sm:mt-4 text-[#D7E2EA]/70 font-light uppercase tracking-[0.3em] text-[0.65rem] sm:text-xs md:text-sm">
-            HVS Portfolio &middot; Video Editor &amp; Thumbnail Designer
+             Video Editor &middot; Thumbnail Designer &amp; Website Designer
           </p>
         </FadeIn>
       </div>
