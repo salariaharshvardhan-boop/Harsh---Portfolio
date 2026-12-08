@@ -80,6 +80,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 alt="Harshvardhan Salaria (HVS) - video editor and thumbnail designer"
                 className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
                 loading="eager"
+                fetchPriority="high"
                 draggable={false}
               />
             </div>
