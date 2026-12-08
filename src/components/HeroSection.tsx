@@ -2,8 +2,7 @@ import React from 'react';
 import { FadeIn } from './FadeIn';
 import { Magnet } from './Magnet';
 import { ContactButton } from './ContactButton';
-import { Instagram, Youtube } from 'lucide-react';
-import { FiverrIcon } from './FiverrIcon';
+import { FiverrIcon, InstagramIcon, YoutubeIcon } from './BrandIcons';
 
 interface HeroSectionProps {
   onContactClick: () => void;
@@ -25,9 +24,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   ];
 
   const socialLinks = [
-    { label: 'Instagram', href: 'https://www.instagram.com/_hvsedits_/', icon: <Instagram size={20} /> },
-    { label: 'YouTube', href: 'https://www.youtube.com/@HVS_EDITS', icon: <Youtube size={20} /> },
-    { label: 'Fiverr', href: 'https://www.fiverr.com/s/Vro8lpB', icon: <FiverrIcon size={22} /> },
+    { label: 'Instagram', href: 'https://www.instagram.com/_hvsedits_/', icon: <InstagramIcon size={20} /> },
+    { label: 'YouTube', href: 'https://www.youtube.com/@HVS_EDITS', icon: <YoutubeIcon size={20} /> },
+    { label: 'Fiverr', href: 'https://www.fiverr.com/s/Vro8lpB', icon: <FiverrIcon size={28} /> },
   ];
 
   return (

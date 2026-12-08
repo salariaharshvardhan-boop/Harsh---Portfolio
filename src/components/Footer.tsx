@@ -1,7 +1,7 @@
 import React from 'react';
-import { ArrowUp, Instagram, Youtube } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { ContactButton } from './ContactButton';
-import { FiverrIcon } from './FiverrIcon';
+import { FiverrIcon, InstagramIcon, YoutubeIcon } from './BrandIcons';
 
 interface FooterProps {
   onContactClick: () => void;
@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick, onNavigate }) =>
             rel="noreferrer"
             className="flex items-center gap-2 rounded-full border border-[#D7E2EA]/20 bg-white/5 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-[#D7E2EA]/80 transition-all duration-200 hover:border-[#D7E2EA]/40 hover:text-white hover:bg-white/10"
           >
-            <Youtube size={16} />
+            <YoutubeIcon size={16} />
             <span>YouTube</span>
           </a>
 
@@ -44,7 +44,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick, onNavigate }) =>
             rel="noreferrer"
             className="flex items-center gap-2 rounded-full border border-[#D7E2EA]/20 bg-white/5 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-[#D7E2EA]/80 transition-all duration-200 hover:border-[#D7E2EA]/40 hover:text-white hover:bg-white/10"
           >
-            <Instagram size={16} />
+            <InstagramIcon size={16} />
             <span>Instagram</span>
           </a>
 
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick, onNavigate }) =>
             rel="noreferrer"
             className="flex items-center gap-2 rounded-full border border-[#D7E2EA]/20 bg-white/5 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-[#D7E2EA]/80 transition-all duration-200 hover:border-[#D7E2EA]/40 hover:text-white hover:bg-white/10"
           >
-            <FiverrIcon size={16} />
+            <span className="-my-1 flex"><FiverrIcon size={24} /></span>
             <span>Fiverr</span>
           </a>
         </div>
