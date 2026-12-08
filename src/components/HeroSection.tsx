@@ -2,6 +2,8 @@ import React from 'react';
 import { FadeIn } from './FadeIn';
 import { Magnet } from './Magnet';
 import { ContactButton } from './ContactButton';
+import { Instagram, Youtube } from 'lucide-react';
+import { FiverrIcon } from './FiverrIcon';
 
 interface HeroSectionProps {
   onContactClick: () => void;
@@ -20,6 +22,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     { label: 'Services', id: 'services' },
     { label: 'Projects', id: 'projects' },
     { label: 'Contact', id: 'contact', isContact: true },
+  ];
+
+  const socialLinks = [
+    { label: 'Instagram', href: 'https://www.instagram.com/_hvsedits_/', icon: <Instagram size={20} /> },
+    { label: 'YouTube', href: 'https://www.youtube.com/@HVS_EDITS', icon: <Youtube size={20} /> },
+    { label: 'Fiverr', href: 'https://www.fiverr.com/s/Vro8lpB', icon: <FiverrIcon size={22} /> },
   ];
 
   return (
@@ -92,6 +100,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative z-20 flex justify-between items-end pb-7 sm:pb-8 md:pb-10 px-6 md:px-10 mt-auto">
         {/* Left paragraph */}
         <FadeIn delay={0.35} y={20}>
+          <div className="mb-4 flex gap-3">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={social.label}
+                title={social.label}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7E2EA]/30 bg-[#0C0C0C]/70 text-[#D7E2EA] transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#0C0C0C]"
+              >
+                {social.icon}
+              </a>
+            ))}
+          </div>
           <p
             className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
             style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}

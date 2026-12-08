@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUp, Instagram, Youtube } from 'lucide-react';
 import { ContactButton } from './ContactButton';
+import { FiverrIcon } from './FiverrIcon';
 
 interface FooterProps {
   onContactClick: () => void;
@@ -45,6 +46,16 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick, onNavigate }) =>
           >
             <Instagram size={16} />
             <span>Instagram</span>
+          </a>
+
+          <a
+            href="https://www.fiverr.com/s/Vro8lpB"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 rounded-full border border-[#D7E2EA]/20 bg-white/5 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-[#D7E2EA]/80 transition-all duration-200 hover:border-[#D7E2EA]/40 hover:text-white hover:bg-white/10"
+          >
+            <FiverrIcon size={16} />
+            <span>Fiverr</span>
           </a>
         </div>
 
