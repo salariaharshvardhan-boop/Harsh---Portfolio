@@ -12,6 +12,16 @@ interface ContactModalProps {
 // (Netlify / Vercel -> Environment variables). Redeploy after adding it.
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 
+// Full WhatsApp number with country code, digits only (e.g. 91XXXXXXXXXX).
+// The WhatsApp option stays hidden until this is a complete number.
+const WHATSAPP_NUMBER: string = '';
+const WHATSAPP_READY = /^91\d{10}$/.test(WHATSAPP_NUMBER);
+// The agent only answers chats that mention "HVS website", so keep that phrase.
+const whatsappLink = (service: string, budget: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Hi HVS, I'm coming from your HVS website. I'm interested in ${service} (${budget}).`
+  )}`;
+
 interface BudgetOption {
   value: string;
   label: string;
@@ -73,6 +83,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const [honeypot, setHoneypot] = useState(false);
+  const [channel, setChannel] = useState<'whatsapp' | 'email'>('email');
   const [formData, setFormData] = useState(initialForm);
 
   const email = 'salariaharshvardhan@gmail.com';
@@ -235,7 +246,59 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               </button>
             </div>
 
-            {status === 'success' ? (
+            {WHATSAPP_READY && status !== 'success' && (
+              <div className="mb-6">
+                <p className={labelCls}>Get services via</p>
+                <div className="grid grid-cols-2 gap-3">
+                  {(['whatsapp', 'email'] as const).map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setChannel(option)}
+                      aria-pressed={channel === option}
+                      className={`py-3 rounded-full border text-sm font-medium uppercase tracking-widest transition-colors cursor-pointer ${
+                        channel === option
+                          ? 'border-purple-400 bg-purple-500/20 text-white'
+                          : 'border-white/10 bg-white/5 text-[#D7E2EA]/60 hover:text-white'
+                      }`}
+                    >
+                      {option === 'whatsapp' ? 'WhatsApp' : 'Email'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {WHATSAPP_READY && channel === 'whatsapp' && status !== 'success' ? (
+              <div className="space-y-4">
+                <div>
+                  <label className={labelCls}>Service</label>
+                  <select
+                    value={formData.projectType}
+                    onChange={(e) => handleServiceChange(e.target.value)}
+                    className={selectCls}
+                  >
+                    {SERVICES.map((s) => (
+                      <option key={s.name} value={s.name}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <p className="text-sm text-[#D7E2EA]/70">
+                  My assistant answers your questions and takes your booking request on WhatsApp.
+                </p>
+                <a
+                  href={whatsappLink(formData.projectType, currentBudget.label)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full py-3.5 rounded-full bg-[#25D366] text-[#0C0C0C] font-medium uppercase tracking-widest text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                >
+                  <span>Chat on WhatsApp</span>
+                  <Send size={15} />
+                </a>
+              </div>
+            ) : status === 'success' ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
