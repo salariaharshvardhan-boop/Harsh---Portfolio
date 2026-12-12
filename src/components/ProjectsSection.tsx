@@ -6,6 +6,7 @@ import { FadeIn } from './FadeIn';
 import { ProjectCard } from './ProjectCard';
 import { ProjectItem } from '../types';
 import { X, Sparkles, ArrowUpRight } from 'lucide-react';
+import tajHero from '../assets/websites/the-taj-hero.webp';
 
 const PROJECTS: ProjectItem[] = [
   {
@@ -30,6 +31,7 @@ const PROJECTS: ProjectItem[] = [
           'Architectural 3D scrolling showcase for heritage fine dining at Apollo Bunder, Mumbai.',
         kind: 'Concept',
         tags: ['3D Scroll', 'Animated', 'Landing Page'],
+        image: tajHero,
       },
     ],
     col1Image1:
