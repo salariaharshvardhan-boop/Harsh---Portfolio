@@ -14,7 +14,7 @@ const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 
 // Full WhatsApp number with country code, digits only (e.g. 91XXXXXXXXXX).
 // The WhatsApp option stays hidden until this is a complete number.
-const WHATSAPP_NUMBER: string = '';
+const WHATSAPP_NUMBER: string = '917837924100';
 const WHATSAPP_READY = /^91\d{10}$/.test(WHATSAPP_NUMBER);
 // The agent only answers chats that mention "HVS website", so keep that phrase.
 const whatsappLink = (service: string, budget: string) =>
