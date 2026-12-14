@@ -39,15 +39,22 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
       style={style}
       className={`text-center font-medium leading-relaxed ${className}`}
     >
-      {text.split(/( )/).map((word, w) => (
-        <span key={w} className={word === ' ' ? undefined : 'inline-block whitespace-nowrap'}>
-          {word.split('').map((char) => {
-            const i = index++;
-            const range: [number, number] = [i / total, Math.min(1, (i + 2) / total)];
-            return <Character key={i} char={char} progress={scrollYProgress} range={range} />;
-          })}
-        </span>
-      ))}
+      {text.split(/( )/).map((word, w) => {
+        // Spaces stay as plain text so search engines and screen readers keep the words apart.
+        if (word === ' ') {
+          index++;
+          return ' ';
+        }
+        return (
+          <span key={w} className="inline-block whitespace-nowrap">
+            {word.split('').map((char) => {
+              const i = index++;
+              const range: [number, number] = [i / total, Math.min(1, (i + 2) / total)];
+              return <Character key={i} char={char} progress={scrollYProgress} range={range} />;
+            })}
+          </span>
+        );
+      })}
     </p>
   );
 };
