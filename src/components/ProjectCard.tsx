@@ -63,6 +63,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <div
       ref={containerRef}
+      id={`project-${project.number}`}
       className="sticky top-24 md:top-32 h-[85vh] min-h-[580px] w-full flex items-start justify-center"
       style={{
         top: `calc(5.5rem + ${topOffset}px)`,
