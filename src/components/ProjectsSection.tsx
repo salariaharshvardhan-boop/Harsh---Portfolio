@@ -7,6 +7,8 @@ import { ProjectCard } from './ProjectCard';
 import { ProjectItem } from '../types';
 import { X, Sparkles, ArrowUpRight } from 'lucide-react';
 import tajHero from '../assets/websites/the-taj-hero.webp';
+import storeHero from '../assets/websites/harshvardhan-store-hero.webp';
+import { useEscape } from '../useEscape';
 
 const PROJECTS: ProjectItem[] = [
   {
@@ -33,13 +35,16 @@ const PROJECTS: ProjectItem[] = [
         tags: ['3D Scroll', 'Animated', 'Landing Page'],
         image: tajHero,
       },
+      {
+        title: 'Harshvardhan.store',
+        url: 'https://harshvardhan-store-bespoke.ai.studio/',
+        description:
+          'Bespoke menswear storefront concept with an interactive 3D atelier and scroll-driven sections.',
+        kind: 'Concept',
+        tags: ['3D Atelier', 'Animated', 'Storefront'],
+        image: storeHero,
+      },
     ],
-    col1Image1:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
-    col1Image2:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
-    col2Image:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
   },
   {
     id: 'Thumbnail design',
@@ -56,6 +61,9 @@ export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const [zoomed, setZoomed] = useState<Thumbnail | null>(null);
+
+  // Escape closes the enlarged thumbnail first, then the showcase.
+  useEscape(!!selectedProject || !!zoomed, () => (zoomed ? setZoomed(null) : setSelectedProject(null)));
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -216,29 +224,9 @@ export const ProjectsSection: React.FC = () => {
                   ))}
                 </div>
               )}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-                <div className="rounded-2xl overflow-hidden border border-white/10">
-                  <img
-                    src={selectedProject.col1Image1}
-                    alt={selectedProject.name}
-                    className="w-full h-56 object-cover"
-                  />
-                </div>
-                <div className="rounded-2xl overflow-hidden border border-white/10">
-                  <img
-                    src={selectedProject.col1Image2}
-                    alt={selectedProject.name}
-                    className="w-full h-56 object-cover"
-                  />
-                </div>
-                <div className="sm:col-span-2 rounded-2xl overflow-hidden border border-white/10">
-                  <img
-                    src={selectedProject.col2Image}
-                    alt={selectedProject.name}
-                    className="w-full h-80 object-cover"
-                  />
-                </div>
-              </div>
+              <p className="mb-6 text-xs text-[#D7E2EA]/50">
+                Self-initiated concept designs, not client work. Not affiliated with any brand or business shown.
+              </p>
               </>
             )}
 

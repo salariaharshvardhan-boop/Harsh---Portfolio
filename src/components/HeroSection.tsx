@@ -63,7 +63,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="w-full overflow-x-clip z-0 select-none text-center">
         <FadeIn delay={0.15} y={40} className="w-full">
           <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[8vw] ">
-            Hi, i&apos;m harshvardhan
+            Hi, I&apos;m Harshvardhan
           </h1>
           {/* SEO + branding: visible "HVS Portfolio" tagline right under the H1 */}
           <p className="mt-3 sm:mt-4 text-[#D7E2EA]/70 font-light uppercase tracking-[0.3em] text-[0.65rem] sm:text-xs md:text-sm">

@@ -10,17 +10,7 @@ interface CharacterProps {
 const Character: React.FC<CharacterProps> = ({ char, progress, range }) => {
   const opacity = useTransform(progress, range, [0.2, 1]);
 
-  return (
-    <span className="relative inline-block whitespace-pre">
-      <span className="opacity-0 pointer-events-none select-none">{char}</span>
-      <motion.span
-        style={{ opacity }}
-        className="absolute top-0 left-0"
-      >
-        {char}
-      </motion.span>
-    </span>
-  );
+  return <motion.span style={{ opacity }}>{char}</motion.span>;
 };
 
 interface AnimatedTextProps {
@@ -40,8 +30,8 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
     offset: ['start 0.8', 'end 0.2'],
   });
 
-  const characters = text.split('');
-  const total = characters.length;
+  const total = text.length;
+  let index = 0;
 
   return (
     <p
@@ -49,19 +39,15 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
       style={style}
       className={`text-center font-medium leading-relaxed ${className}`}
     >
-      {characters.map((char, index) => {
-        // Calculate the range for each character across the scroll progress
-        const start = index / total;
-        const end = Math.min(1, (index + 2) / total);
-        return (
-          <Character
-            key={`${char}-${index}`}
-            char={char}
-            progress={scrollYProgress}
-            range={[start, end]}
-          />
-        );
-      })}
+      {text.split(/( )/).map((word, w) => (
+        <span key={w} className={word === ' ' ? undefined : 'inline-block whitespace-nowrap'}>
+          {word.split('').map((char) => {
+            const i = index++;
+            const range: [number, number] = [i / total, Math.min(1, (i + 2) / total)];
+            return <Character key={i} char={char} progress={scrollYProgress} range={range} />;
+          })}
+        </span>
+      ))}
     </p>
   );
 };

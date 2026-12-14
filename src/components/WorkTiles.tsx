@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Play } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { Thumbnail, VideoWork } from '../work';
+import { WebsiteSample } from '../types';
 
 // Shows the whole picture (no cropped text); a blurred copy fills the rest of the frame.
 const Backdrop: React.FC<{ src: string }> = ({ src }) => (
@@ -64,3 +65,29 @@ export const VideoTile: React.FC<{ item: VideoWork }> = ({ item }) => {
     </div>
   );
 };
+
+// A website preview that opens the live site in one click.
+export const SiteTile: React.FC<{ site: WebsiteSample }> = ({ site }) => (
+  <a
+    href={site.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group absolute inset-0 block"
+    aria-label={`Visit ${site.title} (${site.kind}) live site`}
+  >
+    {site.image && (
+      <>
+        <Backdrop src={site.image} />
+        <img
+          src={site.image}
+          alt={`${site.title} website preview`}
+          loading="lazy"
+          className="relative h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+      </>
+    )}
+    <span className="absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-white/25 bg-black/70 px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-white group-hover:border-white">
+      {site.title} · {site.kind} <ArrowUpRight size={12} />
+    </span>
+  </a>
+);
