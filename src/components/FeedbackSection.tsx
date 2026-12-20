@@ -4,7 +4,7 @@ import { ArrowUpRight, Star } from 'lucide-react';
 const samples = [
   { name: 'Aarav Mehta', project: 'Video editing', rating: 5, text: 'The cut on the first beat pulled me in. I replayed the intro just to see how you timed it.' },
   { name: 'Priya Shah', project: 'Website design', rating: 4, text: 'The big project previews made it easy to pick a favorite. I’d love to see the mobile layouts too.' },
-  { name: 'Kabir Rao', project: 'Script writing', rating: 5, text: 'I liked how the last line answered the question from the opening. It gave the whole piece a satisfying ending.' },
+  { name: 'Kabir Rao', project: 'Thumbnail Design', rating: 5, text: 'I liked how the last line answered the question from the opening. It gave the whole piece a satisfying ending.' },
 ];
 
 const scores = [1, 2, 3, 4, 5];
