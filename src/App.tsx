@@ -9,6 +9,7 @@ import MarqueeSection from './components/MarqueeSection';
 import AboutSection from './components/AboutSection';
 import ServicesSection from './components/ServicesSection';
 import ProjectsSection from './components/ProjectsSection';
+import FeedbackSection from './components/FeedbackSection';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
 
@@ -44,6 +45,7 @@ export default function App() {
 
       {/* 5. ProjectsSection */}
       <ProjectsSection />
+      <FeedbackSection />
 
       {/* Footer */}
       <Footer

@@ -60,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick, onNavigate }) =>
         </div>
 
         <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-6 pt-10 border-t border-[#D7E2EA]/10 text-xs uppercase tracking-widest text-[#D7E2EA]/60">
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap justify-center items-center gap-6">
             <button
               onClick={() => onNavigate('about')}
               className="hover:text-white transition-colors cursor-pointer"
@@ -78,6 +78,9 @@ export const Footer: React.FC<FooterProps> = ({ onContactClick, onNavigate }) =>
               className="hover:text-white transition-colors cursor-pointer"
             >
               Projects
+            </button>
+            <button onClick={() => onNavigate('feedback')} className="hover:text-white transition-colors cursor-pointer">
+              Feedback
             </button>
             <button
               onClick={onContactClick}
