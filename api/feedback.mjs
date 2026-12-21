@@ -15,21 +15,43 @@ function readInvite(token) {
   } catch { return; }
 }
 
+async function readPublicReview({ pathname }) {
+  const file = await get(pathname, { access: 'private' });
+  if (!file?.stream) return null;
+  const review = await new Response(file.stream).json();
+  if (review.publish !== true) return null;
+  const { name, project, rating, text } = review;
+  return { name, project, rating, text };
+}
+
+async function listPublicReviews() {
+  const displayLimit = 6;
+  const reviews = [];
+  const seenCursors = new Set();
+  let cursor;
+
+  // Private submissions count toward Blob's page size, but not the display limit.
+  while (true) {
+    const page = await list({ prefix: 'reviews/', limit: 12, cursor });
+    const batch = await Promise.all(page.blobs.map(readPublicReview));
+    reviews.push(...batch.filter(Boolean));
+    if (reviews.length >= displayLimit || !page.hasMore) break;
+    if (typeof page.cursor !== 'string' || !page.cursor || seenCursors.has(page.cursor)) {
+      throw new Error('Invalid review pagination cursor');
+    }
+    cursor = page.cursor;
+    seenCursors.add(cursor);
+  }
+  return reviews.slice(0, displayLimit);
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
   try {
     if (req.method === 'GET') {
-      const { blobs } = await list({ prefix: 'reviews/', limit: 12 });
-      const reviews = await Promise.all(blobs.map(async ({ pathname }) => {
-        const file = await get(pathname, { access: 'private' });
-        if (!file?.stream) return null;
-        const review = await new Response(file.stream).json();
-        if (review.publish !== true) return null;
-        const { name, project, rating, text } = review;
-        return { name, project, rating, text };
-      }));
+      const reviews = await listPublicReviews();
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=120');
-      return res.json(reviews.filter(Boolean).slice(0, 6));
+      return res.json(reviews);
     }
     if (req.method !== 'POST') return res.status(405).end();
     const body = req.body || {};
