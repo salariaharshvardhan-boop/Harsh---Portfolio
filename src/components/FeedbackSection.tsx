@@ -1,12 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Star } from 'lucide-react';
 
-type Review = {
-  name: string;
-  project: string;
-  rating: number;
-  text: string;
-};
+const samples = [
+  { name: 'Aarav Mehta', project: 'Video editing', rating: 5, text: 'The cut on the first beat pulled me in. I replayed the intro just to see how you timed it.' },
+  { name: 'Priya Shah', project: 'Website design', rating: 4, text: 'The big project previews made it easy to pick a favorite. I’d love to see the mobile layouts too.' },
+  { name: 'Kabir Rao', project: 'Thumbnail Design', rating: 5, text: 'I liked how the last line answered the question from the opening. It gave the whole piece a satisfying ending.' },
+];
 
 const scores = [1, 2, 3, 4, 5];
 const limit = 500;
@@ -22,7 +21,7 @@ export default function FeedbackSection() {
   const [publish, setPublish] = useState(false);
   const [project, setProject] = useState('');
   const [notice, setNotice] = useState('');
-  const [reviews, setReviews] = useState<Review[]>([]);
+  const [reviews, setReviews] = useState<typeof samples>([]);
   const [token] = useState(() => window.location.hash.match(/^#feedback\?invite=([\w.-]+)$/)?.[1]);
 
   useEffect(() => {
@@ -85,11 +84,6 @@ export default function FeedbackSection() {
           {project && <p className="max-w-md text-xl font-light text-[#d7e2ea]/75 break-words">
             How did your {project} project turn out? Tell me what worked well and what I could improve.
           </p>}
-          {!token && reviews.length === 0 && (
-            <p className="max-w-md text-xl font-light text-[#d7e2ea]/75">
-              To leave feedback, open your private invitation link.
-            </p>
-          )}
           <p role="status" className="break-words">{notice}</p>
         </div>
         {project && <form onSubmit={submit} className="rounded-[26px] border border-white/10 bg-[#151516] p-5 sm:p-10">
@@ -131,23 +125,22 @@ export default function FeedbackSection() {
         </form>}
       </div>
       {reviews.length > 0 && (
-        <>
-          <h3 className="mt-16 mb-5 text-xs uppercase tracking-[.25em]">Client reviews</h3>
-          <div className="grid gap-4 md:grid-cols-3">
-            {reviews.map(({ name, project, rating, text }, index) => (
-              <figure key={index} className="rounded-3xl border border-white/10 bg-[#151516] p-6">
-                <figcaption className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="min-w-0 break-words">{name}<div className="text-sm font-light text-[#d7e2ea]/65">{project}</div></div>
-                  <span className="flex gap-1" role="img" aria-label={rating + ' out of 5 stars'}>
-                    {scores.map(score => <Star key={score} size={15} fill={score <= rating ? 'currentColor' : 'none'} />)}
-                  </span>
-                </figcaption>
-                <blockquote className="mt-4 break-words font-light leading-relaxed text-[#d7e2ea]/75">“{text}”</blockquote>
-              </figure>
-            ))}
-          </div>
-        </>
+        <h3 className="mt-16 mb-5 text-xs uppercase tracking-[.25em]">Client reviews</h3>
       )}
+      <div className={`grid gap-4 md:grid-cols-3${reviews.length ? '' : ' mt-16'}`}>
+        {(reviews.length ? reviews : samples).map(({ name, project, rating, text }, index) => (
+          <figure key={index} className="rounded-3xl border border-white/10 bg-[#151516] p-6">
+            <figcaption className="flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0 break-words">{name}<div className="text-sm font-light text-[#d7e2ea]/65">{project}</div></div>
+              <span className="flex gap-1" role="img" aria-label={rating + ' out of 5 stars'}>
+                {scores.map(score => <Star key={score} size={15} fill={score <= rating ? 'currentColor' : 'none'} />)}
+              </span>
+            </figcaption>
+            <blockquote className="mt-4 break-words font-light leading-relaxed text-[#d7e2ea]/75">“{text}”</blockquote>
+          </figure>
+        ))}
+      </div>
     </section>
   );
 }
+
