@@ -10,7 +10,7 @@ export interface WebsiteSample {
   url: string;
   description: string;
   /** Be honest: 'Concept' for self-initiated designs, 'Client' for paid work. */
-  kind: 'Concept' | 'Client';
+  kind: 'Concept' | 'Client' | 'Storefront';
   tags: string[];
   /** Optional screenshot of the site's hero. */
   image?: string;

@@ -6,6 +6,7 @@ import { FadeIn } from './FadeIn';
 import { ProjectCard } from './ProjectCard';
 import { ProjectItem } from '../types';
 import { X, Sparkles, ArrowUpRight } from 'lucide-react';
+import desvaHero from '../assets/websites/desva-hero.webp';
 import tajHero from '../assets/websites/the-taj-hero.webp';
 import storeHero from '../assets/websites/harshvardhan-store-hero.webp';
 import { useEscape } from '../useEscape';
@@ -26,6 +27,14 @@ const PROJECTS: ProjectItem[] = [
     category: 'Personal',
     type: 'Modern, clean and interactive website designs.',
     sites: [
+      {
+        title: 'DESVA',
+        url: 'https://desva-by-hvs.vercel.app/',
+        description: 'Explore green banana powder and other natural foods, shop retail packs or request a wholesale quote.',
+        kind: 'Storefront',
+        tags: ['Food', 'E-commerce', 'Wholesale'],
+        image: desvaHero,
+      },
       {
         title: 'The Taj Mumbai',
         url: 'https://the-taj-mumbai.ai.studio/',

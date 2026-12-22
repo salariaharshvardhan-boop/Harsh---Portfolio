@@ -155,7 +155,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 md:gap-5 pt-4 sm:pt-6">
             {project.sites?.map((site, i) => (
-              <div key={site.url} className={i % 2 === 0 ? 'md:col-span-5' : 'md:col-span-7'}>
+              <div key={site.url} className={i === 0 ? 'md:col-span-12' : 'md:col-span-6'}>
                 <div className="relative w-full overflow-hidden rounded-[30px] sm:rounded-[40px] md:rounded-[50px] border border-white/5 bg-[#181818]" style={{ height: 'clamp(230px, 39vw, 590px)' }}>
                   <SiteTile site={site} />
                   {i === 0 && (
