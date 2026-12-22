@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { THUMBNAILS } from '../work';
 import desvaHero from '../assets/websites/desva-hero.webp';
-import tajHero from '../assets/websites/the-taj-hero.webp';
-import storeHero from '../assets/websites/harshvardhan-store-hero.webp';
 import { scrollToProject } from '../scrollToProject';
 
 interface Tile {
@@ -13,10 +11,9 @@ interface Tile {
 }
 
 const thumb = (i: number): Tile => ({ src: THUMBNAILS[i].src, alt: `${THUMBNAILS[i].title} thumbnail`, project: '03' });
-const site = (src: string, name: string): Tile => ({ src, alt: `${name} concept website`, project: '02' });
 
-const ROW1: Tile[] = [thumb(0), site(tajHero, 'The Taj Mumbai'), { src: desvaHero, alt: 'DESVA website', project: '02' }, thumb(1), thumb(3)];
-const ROW2: Tile[] = [thumb(2), site(storeHero, 'Harshvardhan.store'), thumb(5), thumb(4)];
+const ROW1: Tile[] = [thumb(0), { src: desvaHero, alt: 'DESVA website', project: '02' }, thumb(1)];
+const ROW2: Tile[] = [thumb(2), thumb(3), thumb(5), thumb(4)];
 
 // Every tile is the same 16:9 frame, filled edge to edge.
 const Row: React.FC<{ tiles: Tile[]; shift: number }> = ({ tiles, shift }) => (
