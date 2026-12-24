@@ -7,6 +7,7 @@ import { ProjectCard } from './ProjectCard';
 import { ProjectItem } from '../types';
 import { X, Sparkles, ArrowUpRight } from 'lucide-react';
 import desvaHero from '../assets/websites/desva-hero.webp';
+import aviratHero from '../assets/websites/avirat-1440.webp';
 import tajHero from '../assets/websites/the-taj-hero.webp';
 import storeHero from '../assets/websites/harshvardhan-store-hero.webp';
 import { useEscape } from '../useEscape';
@@ -34,6 +35,14 @@ const PROJECTS: ProjectItem[] = [
         kind: 'Storefront',
         tags: ['Food', 'E-commerce', 'Wholesale'],
         image: desvaHero,
+      },
+      {
+        title: 'Avirat Global',
+        url: 'https://avirat-by-hvs.vercel.app/',
+        description: 'Compare nine Indian spice oleoresins, request samples and build a bulk enquiry.',
+        kind: 'Concept',
+        tags: ['B2B', 'Product Catalogue', 'Exports'],
+        image: aviratHero,
       },
       {
         title: 'The Taj Mumbai',

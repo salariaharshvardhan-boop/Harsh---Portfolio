@@ -153,17 +153,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </div>
           </div>
         ) : (
-          project.sites?.[0] && (
-            <div className="pt-4 sm:pt-6">
-              <div className="relative w-full overflow-hidden rounded-[30px] sm:rounded-[40px] md:rounded-[50px] border border-white/5 bg-[#181818]" style={{ height: 'clamp(230px, 39vw, 590px)' }}>
-                <SiteTile site={project.sites[0]} />
-                <span
-                  className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 whitespace-nowrap rounded-full border px-2 py-1 text-[9px] uppercase tracking-[0.2em] text-white/90"
-                  style={{ borderColor: `${theme.accent}99`, background: 'rgba(0,0,0,0.65)' }}
+          project.sites && (
+            <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2 sm:gap-4 sm:pt-6">
+              {project.sites.slice(0, 2).map((site) => (
+                <div
+                  key={site.url}
+                  className="relative aspect-video overflow-hidden rounded-[26px] border border-white/5 bg-[#181818] lg:rounded-[36px]"
                 >
-                  {theme.badge}
-                </span>
-              </div>
+                  <SiteTile site={site} />
+                </div>
+              ))}
             </div>
           )
         )}
