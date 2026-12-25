@@ -11,22 +11,15 @@ const SERVICES: ServiceItem[] = [
       'Editing and enhancing videos to create a professional and engaging final product.',
   },
   {
-    id: 'AI Video Generation',
-    number: '02',
-    name: 'AI Video Generation',
-    description:
-      'Using AI to generate professional trending videos with a catchy title and description.',
-  },
-  {
     id: 'Thumbnail Design',
-    number: '03',
+    number: '02',
     name: 'Thumbnail Design',
     description:
       'Catchy and attractive thumbnails for clients.',
   },
   {
     id: 'Website Design',
-    number: '04',
+    number: '03',
     name: 'Website Design',
     description:
       'Designing a 3d professional website for a client with a modern and clean design.',
