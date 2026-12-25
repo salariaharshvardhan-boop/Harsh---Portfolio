@@ -55,49 +55,154 @@ function animate(button: HTMLButtonElement, canvas: HTMLCanvasElement, base: HTM
   let held: { id: number; x: number; y: number; width: number } | null = null;
   let dragging = false, locked = false, timer = 0, frame = 0, bounce = 0;
 
-  // Register the eyes and mouth to the neutral head. Keep the hair and ears still.
-  const patches = new Map<number, HTMLCanvasElement>();
-  function patch(img: HTMLImageElement, cx: number, top: number, x: number, y: number, rx: number, ry: number) {
-    const cached = patches.get(x);
-    if (cached) return ctx.drawImage(cached, margin, margin);
-    const layer = document.createElement('canvas');
-    layer.width = N;
-    layer.height = N;
-    const brush = layer.getContext('2d')!;
-    brush.drawImage(img, cx-313, top, 627, 627, 0, 0, N, N);
-    brush.translate(x*N, y*N);
-    brush.scale(rx*N, ry*N);
-    const mask = brush.createRadialGradient(0,0,.58,0,0,1);
-    mask.addColorStop(0, 'black');
-    mask.addColorStop(1, 'transparent');
-    brush.globalCompositeOperation = 'destination-in';
-    brush.fillStyle = mask;
-    brush.fillRect(-12,-24,24,48);
-    patches.set(x, layer);
-    ctx.drawImage(layer, margin, margin);
+  // Landmark positions in the 620px portrait: brow, upper/lower lids,
+  // nose, top lip, lip opening, bottom lip and half-width of the mouth.
+  const neutral = [300, 322, 345, 425, 471, 487, 516, 61];
+  const landmarks: Partial<Record<Face, number[]>> = {
+    nose:   [264, 305, 350, 420, 458, 487, 521, 34],
+    shock:  [256, 294, 340, 410, 446, 490, 537, 40],
+    strain: [314, 332, 337, 414, 448, 475, 513, 63],
+    angry:  [305, 324, 343, 414, 456, 484, 524, 55],
+    kiss:   [300, 322, 345, 425, 458, 487, 521, 34],
+  };
+  function geometry(name: Face) {
+    const [brow, upper, lower, nose, top, mid, bottom, width] = landmarks[name] ?? neutral;
+    const eye = (side: Face) => name === side || name === 'blink'
+      ? [214, 300, 331, 335, 375] : [214, brow, upper, lower, 375];
+    return [...eye('left'), ...eye('right'), 375, nose, top, mid, bottom, 552,
+      168, 310-width, 310+width, 452, name === 'nose' ? 24 : 0];
   }
-  function draw() {
-    frame = 0;
-    ctx.clearRect(0,0,size,size);
-    ctx.drawImage(base, margin, margin, N, N);
-    if (face === 'left' || face === 'blink') patch(extra, 324, 5, .385, .539, .111, .064);
-    if (face === 'right' || face === 'blink') patch(extra, 324, 5, .616, .539, .111, .064);
-    if (face === 'kiss') patch(extra, 918, -4, .5, .783, .178, .099);
-    if (face === 'nose' || face === 'shock' || face === 'strain' || face === 'angry') {
-      ctx.clearRect(0,0,size,size);
-      const shock = face === 'shock';
-      const cx = shock ? 947 : face === 'strain' ? 325 : 918;
-      const top = shock ? 0 : face === 'nose' ? -4 : 604;
-      ctx.drawImage(shock ? sheet : extra, cx-313, top, 627, 608, margin, margin, N, N*608/627);
+
+  // Keep a fixed silhouette. Feather the expressive area into the original skin.
+  const poses = new Map<Face, HTMLCanvasElement>();
+  function pose(name: Face) {
+    const cached = poses.get(name);
+    if (cached) return cached;
+    const layer = document.createElement('canvas');
+    layer.width = layer.height = N;
+    const brush = layer.getContext('2d')!;
+    brush.drawImage(base, 0, 0, N, N);
+    function patch(img: HTMLImageElement, cx: number, top: number, x: number, y: number,
+                   rx: number, ry: number, inner: number) {
+      const part = document.createElement('canvas');
+      part.width = part.height = N;
+      const c = part.getContext('2d')!;
+      c.drawImage(img, cx-313, top, 627, 627, 0, 0, N, N);
+      c.translate(x,y);
+      c.scale(rx,ry);
+      const mask = c.createRadialGradient(0,0,inner,0,0,1);
+      mask.addColorStop(0,'black');
+      mask.addColorStop(1,'transparent');
+      c.globalCompositeOperation = 'destination-in';
+      c.fillStyle = mask;
+      c.fillRect(-12,-24,24,48);
+      brush.globalCompositeOperation = 'source-atop';
+      brush.drawImage(part,0,0);
     }
-    if ((face === 'rest' || face === 'kiss') && (gazeX || gazeY)) {
-      for (const x of [.386, .615]) pull(ctx, margin+x*N, margin+.535*N, gazeX, gazeY, 45);
+    if (name === 'left' || name === 'blink') patch(extra,324,5,239,334,69,40,.58);
+    if (name === 'right' || name === 'blink') patch(extra,324,5,382,334,69,40,.58);
+    if (name === 'kiss') patch(extra,918,-4,310,485,110,61,.58);
+    if (name === 'nose' || name === 'shock' || name === 'strain' || name === 'angry') {
+      const cx = name === 'shock' ? 947 : name === 'strain' ? 325 : 918;
+      const top = name === 'shock' ? 0 : name === 'nose' ? -4 : 604;
+      const image = name === 'shock' ? sheet : extra;
+      for (const x of [243,377]) patch(image,cx,top,x,309,87,95,.74);
+      patch(image,cx,top,310,409,90,112,.65);
+      patch(image,cx,top,310,477,110,75,.8);
+    }
+    poses.set(name, layer);
+    return layer;
+  }
+
+  // Resample both poses onto the same moving landmarks before blending.
+  // Rounding shared boundaries prevents transparent seams between strips.
+  function warp(c: CanvasRenderingContext2D, image: HTMLCanvasElement, src: number[], dst: number[]) {
+    for (const offset of [0,5]) {
+      const x = offset === 0 ? 140 : 310;
+      for (let j = offset; j < offset+4; j++) {
+        if (j === offset+2 && src[20] !== dst[20]) {
+          const sign = offset === 0 ? 1 : -1;
+          const center = offset === 0 ? 239 : 381;
+          const a = center + sign*src[20], b = center + sign*dst[20];
+          c.drawImage(image,x,src[j],a-x,src[j+1]-src[j],x,dst[j],b-x,dst[j+1]-dst[j]);
+          c.drawImage(image,a,src[j],x+170-a,src[j+1]-src[j],b,dst[j],x+170-b,dst[j+1]-dst[j]);
+        } else {
+          c.drawImage(image,x,src[j],170,src[j+1]-src[j],x,dst[j],170,dst[j+1]-dst[j]);
+        }
+      }
+    }
+    for (let i = 16; i < 19; i++) {
+      for (let j = 10; j < 15; j++) {
+        c.drawImage(image,src[i],src[j],src[i+1]-src[i],src[j+1]-src[j],
+          dst[i],dst[j],dst[i+1]-dst[i],dst[j+1]-dst[j]);
+      }
+    }
+  }
+  const surface = document.createElement('canvas');
+  surface.width = surface.height = N;
+  const paint = surface.getContext('2d')!;
+  let from = pose('rest'), to = from;
+  let current = geometry('rest'), source = current, target = current;
+  let started = 0, duration = 0, lookingX = 0, lookingY = 0, lastTime = 0;
+  function draw(now: number) {
+    frame = 0;
+    const progress = duration ? Math.min(1,Math.max(0,(now-started)/duration)) : 1;
+    const t = progress*progress*(3-2*progress);
+    if (progress < 1) {
+      current = source.map((v,i) => Math.round(v+(target[i]-v)*t));
+      paint.clearRect(0,0,N,N);
+
+      warp(paint,from,source,current);
+      paint.globalAlpha = t*t/(t*t+(1-t)*(1-t));
+      warp(paint,to,target,current);
+      paint.globalAlpha = 1;
+      // Fade the moving mesh before it reaches the stationary jawline.
+      const edge = paint.createLinearGradient(0, 0, 0, N);
+      edge.addColorStop(0, 'transparent');
+      edge.addColorStop(.78, 'transparent');
+      edge.addColorStop(.9, 'black');
+      paint.globalCompositeOperation = 'destination-out';
+      paint.fillStyle = edge;
+      paint.fillRect(0,0,N,N);
+      paint.globalCompositeOperation = 'destination-over';
+      paint.drawImage(pose('rest'),0,0);
+      paint.globalCompositeOperation = 'source-over';
+    } else {
+      current = target;
+      duration = 0;
+    }
+    ctx.clearRect(0,0,size,size);
+    ctx.drawImage(duration ? surface : to, margin, margin, N, N);
+    const follow = reduced.matches ? 1 : 1-Math.exp(-Math.max(0,now-lastTime)/48);
+    lastTime = now;
+    const tracking = face === 'rest' || face === 'kiss';
+    const aimX = tracking ? gazeX : 0, aimY = tracking ? gazeY : 0;
+    lookingX += (aimX-lookingX)*follow;
+    lookingY += (aimY-lookingY)*follow;
+    if (Math.hypot(lookingX,lookingY) > .5) {
+      for (const x of [.386, .615]) pull(ctx, margin+x*N, margin+.535*N, lookingX, lookingY, 45);
     }
     if (dx || dy) pull(ctx, originX, originY, dx, dy, 167);
     button.dataset.face = face;
+    if (duration || Math.hypot(aimX-lookingX,aimY-lookingY) > .3) frame = requestAnimationFrame(draw);
   }
   function show(next: Face) {
-    face = next;
+    if (face !== next) {
+      // If a new gesture interrupts a reaction, start at the visible pose.
+      if (duration && current !== source) {
+        from = document.createElement('canvas');
+        from.width = from.height = N;
+        from.getContext('2d')!.drawImage(surface,0,0);
+      } else if (!duration) from = to;
+      source = current;
+      target = geometry(next);
+      to = pose(next);
+      started = performance.now();
+      duration = reduced.matches ? 0 : next === 'blink' ? 90 : face === 'blink' ? 125
+        : next === 'rest' ? (face === 'angry' ? 380 : 245)
+        : next === 'strain' || next === 'left' || next === 'right' ? 145 : 210;
+      face = next;
+    }
     if (!frame) frame = requestAnimationFrame(draw);
   }
   function reset() {
@@ -190,7 +295,7 @@ function animate(button: HTMLButtonElement, canvas: HTMLCanvasElement, base: HTM
   button.addEventListener('pointercancel', cancel);
   button.addEventListener('click', click);
   window.addEventListener('blur', cancel);
-  draw();
+  draw(performance.now());
   base.style.visibility = 'hidden';
   return () => {
     reset();

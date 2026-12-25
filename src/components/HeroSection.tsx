@@ -79,7 +79,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             activeTransition="transform 0.3s ease-out"
             inactiveTransition="transform 0.6s ease-in-out"
           >
-            <div className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] select-none flex items-end justify-center pointer-events-auto">
+            <div className="w-[min(98vw,max(300px,49svh),410px)] sm:w-[min(66vw,max(400px,72svh),640px)] lg:w-[min(57vw,660px,max(460px,min(74svh,calc(100svh_-_8vw_-_110px))))] select-none flex items-end justify-center pointer-events-auto">
               <Portrait />
             </div>
           </Magnet>
