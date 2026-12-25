@@ -121,15 +121,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 md:gap-5 pt-4 sm:pt-6">
             <div className="md:col-span-5 flex flex-col gap-3 sm:gap-4 md:gap-5">
               <div className="relative w-full overflow-hidden rounded-[30px] sm:rounded-[40px] md:rounded-[50px] border border-white/5 bg-[#181818]" style={{ height: 'clamp(130px, 16vw, 230px)' }}>
-                <ImageTile item={THUMBNAILS[1]} onOpen={() => onThumbnailClick(THUMBNAILS[1])} />
+                <ImageTile item={THUMBNAILS[4]} onOpen={() => onThumbnailClick(THUMBNAILS[4])} />
               </div>
               <div className="relative w-full overflow-hidden rounded-[30px] sm:rounded-[40px] md:rounded-[50px] border border-white/5 bg-[#181818]" style={{ height: 'clamp(160px, 22vw, 340px)' }}>
-                <ImageTile item={THUMBNAILS[2]} onOpen={() => onThumbnailClick(THUMBNAILS[2])} />
+                <ImageTile item={THUMBNAILS[5]} onOpen={() => onThumbnailClick(THUMBNAILS[5])} />
               </div>
             </div>
             <div className="md:col-span-7">
               <div className="relative w-full overflow-hidden rounded-[30px] sm:rounded-[40px] md:rounded-[50px] border border-white/5 bg-[#181818]" style={{ height: 'clamp(220px, 39vw, 590px)' }}>
-                <ImageTile item={THUMBNAILS[0]} onOpen={() => onThumbnailClick(THUMBNAILS[0])} />
+                <ImageTile item={THUMBNAILS[3]} onOpen={() => onThumbnailClick(THUMBNAILS[3])} />
               </div>
             </div>
           </div>
