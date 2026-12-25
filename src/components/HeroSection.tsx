@@ -1,5 +1,6 @@
 import React from 'react';
 import { FadeIn } from './FadeIn';
+import { Portrait } from './Portrait';
 import { Magnet } from './Magnet';
 import { ContactButton } from './ContactButton';
 import { FiverrIcon, InstagramIcon, YoutubeIcon } from './BrandIcons';
@@ -13,9 +14,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onContactClick,
   onNavigate,
 }) => {
-  const portraitUrl =
-    'https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png';
-
   const navLinks = [
     { label: 'About', id: 'about' },
     { label: 'Services', id: 'services' },
@@ -82,14 +80,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             inactiveTransition="transform 0.6s ease-in-out"
           >
             <div className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] select-none flex items-end justify-center pointer-events-auto">
-              <img
-                src={portraitUrl}
-                alt="Harshvardhan Salaria (HVS) - video editor and thumbnail designer"
-                className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
-                loading="eager"
-                fetchPriority="high"
-                draggable={false}
-              />
+              <Portrait />
             </div>
           </Magnet>
         </FadeIn>
