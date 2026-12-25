@@ -87,7 +87,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* 4. Bottom bar */}
-      <div className="relative z-20 flex justify-between items-end pb-7 sm:pb-8 md:pb-10 px-6 md:px-10 mt-auto">
+      <div className="relative z-20 pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto flex justify-between items-end pb-7 sm:pb-8 md:pb-10 px-6 md:px-10 mt-auto">
         {/* Left paragraph */}
         <FadeIn delay={0.35} y={20}>
           <div className="mb-4 flex gap-3">
