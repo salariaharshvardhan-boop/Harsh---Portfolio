@@ -48,16 +48,6 @@ const SERVICES: ServiceConfig[] = [
     ],
   },
   {
-    name: 'AI Video Generation',
-    budgets: [
-      { value: '$5 - $10', label: '$5 – $10', hint: '5-10 sec trending clip' },
-      { value: '$10 - $100', label: '$10 – $100', hint: 'Single short AI clip or trending reel' },
-      { value: '$100 - $1,000', label: '$100 – $1,000', hint: 'Multi-scene AI videos with voice, music & edits' },
-      { value: '$1,000 - $5,000', label: '$1,000 – $5,000', hint: 'AI ad campaigns, branded series, custom workflows' },
-      { value: 'Enterprise', label: 'Enterprise (Custom)', hint: 'Automated AI video pipelines, large-scale production', enterprise: true },
-    ],
-  },
-  {
     name: 'Thumbnail Design',
     budgets: [
       { value: '$5 (1 thumbnail)', label: '$5 – 1 thumbnail', hint: 'One custom thumbnail' },
