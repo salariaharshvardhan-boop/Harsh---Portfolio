@@ -64,7 +64,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     <div
       ref={containerRef}
       id={`project-${project.number}`}
-      className="sticky top-24 md:top-32 h-[85vh] min-h-[580px] w-full flex items-start justify-center"
+      className={`sticky h-[85vh] min-h-[580px] w-full flex items-start justify-center ${
+        project.sites ? 'before:absolute before:inset-x-0 before:top-16 before:bottom-0 before:bg-[#0C0C0C]' : ''
+      }`}
       style={{
         top: `calc(5.5rem + ${topOffset}px)`,
       }}
@@ -73,7 +75,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         style={{
           scale,
         }}
-        className="w-full max-w-6xl rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.8)] origin-top transition-shadow duration-300"
+        className="relative w-full max-w-6xl rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.8)] origin-top transition-shadow duration-300"
       >
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 sm:pb-6 border-b border-[#D7E2EA]/15">
           <div className="flex items-center gap-4 sm:gap-6">
@@ -154,11 +156,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
         ) : (
           project.sites && (
-            <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2 sm:gap-4 sm:pt-6">
-              {project.sites.slice(0, 2).map((site) => (
+            <div className="grid grid-cols-2 gap-2 pt-4 sm:gap-4 sm:pt-6">
+              {project.sites.slice(0, 4).map((site) => (
                 <div
                   key={site.url}
-                  className="relative aspect-video overflow-hidden rounded-[26px] border border-white/5 bg-[#181818] lg:rounded-[36px]"
+                  className="relative overflow-hidden rounded-2xl border border-white/5 bg-[#181818] sm:rounded-[24px]"
                 >
                   <SiteTile site={site} />
                 </div>

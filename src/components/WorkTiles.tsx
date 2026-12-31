@@ -72,22 +72,21 @@ export const SiteTile: React.FC<{ site: WebsiteSample }> = ({ site }) => (
     href={site.url}
     target="_blank"
     rel="noopener noreferrer"
-    className="group absolute inset-0 block"
+    className="group block"
     aria-label={`Visit ${site.title} (${site.kind}) live site`}
   >
     {site.image && (
-      <>
-        <Backdrop src={site.image} />
+      <div className="aspect-video w-full max-h-[clamp(140px,50svh-180px,310px)] overflow-hidden">
         <img
           src={site.image}
           alt={`${site.title} website preview`}
           loading="lazy"
-          className="relative h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-[center_30%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
-      </>
+      </div>
     )}
-    <span className="absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-white/25 bg-black/70 px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-white group-hover:border-white">
-      {site.title} · {site.kind} <ArrowUpRight size={12} />
+    <span className="flex items-center justify-center gap-1 whitespace-nowrap py-2 text-[10px] uppercase tracking-wider text-white sm:absolute sm:bottom-3 sm:left-1/2 sm:-translate-x-1/2 sm:rounded-full sm:border sm:border-white/25 sm:bg-black/70 sm:px-3 sm:py-1.5 sm:tracking-[0.14em] group-hover:border-white">
+      {site.title} <span className="hidden sm:inline">· {site.kind}</span> <ArrowUpRight size={12} />
     </span>
   </a>
 );

@@ -6,6 +6,8 @@ import { FadeIn } from './FadeIn';
 import { ProjectCard } from './ProjectCard';
 import { ProjectItem } from '../types';
 import { X, Sparkles, ArrowUpRight } from 'lucide-react';
+import nammaHero from '../assets/websites/namma-1440.webp';
+import aavyaHero from '../assets/websites/boutique-1440.webp';
 import desvaHero from '../assets/websites/desva-hero.webp';
 import aviratHero from '../assets/websites/avirat-1440.webp';
 import tajHero from '../assets/websites/the-taj-hero.webp';
@@ -28,6 +30,22 @@ const PROJECTS: ProjectItem[] = [
     category: 'Personal',
     type: 'Modern, clean and interactive website designs.',
     sites: [
+      {
+        title: 'Namma Gifts',
+        url: 'https://namma-by-hvs.vercel.app/?motion=on',
+        description: 'Rotate a brass Ganesha in 3D and zoom in to see the details of the metalwork.',
+        kind: 'Concept',
+        tags: ['3D Viewer', 'Craft', 'Storefront'],
+        image: nammaHero,
+      },
+      {
+        title: 'Aavya',
+        url: 'https://boutique-by-hvs.vercel.app/?motion=on',
+        description: 'Browse silk saris in an animated lookbook for the Courtyard Collection.',
+        kind: 'Concept',
+        tags: ['Fashion', 'Lookbook', 'Animation'],
+        image: aavyaHero,
+      },
       {
         title: 'DESVA',
         url: 'https://desva-by-hvs.vercel.app/',
@@ -77,6 +95,7 @@ const PROJECTS: ProjectItem[] = [
 export const ProjectsSection: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [showDetails, setShowDetails] = useState(false);
 
   const [zoomed, setZoomed] = useState<Thumbnail | null>(null);
 
@@ -124,7 +143,10 @@ export const ProjectsSection: React.FC = () => {
                 progress={scrollYProgress}
                 range={[rangeStart, rangeEnd]}
                 targetScale={targetScale}
-                onLiveProjectClick={(p) => setSelectedProject(p)}
+                onLiveProjectClick={(p) => {
+                  setShowDetails(false);
+                  setSelectedProject(p);
+                }}
                 onThumbnailClick={setZoomed}
               />
             );
@@ -140,31 +162,55 @@ export const ProjectsSection: React.FC = () => {
             onClick={() => setSelectedProject(null)}
             className="fixed inset-0 bg-black/85 backdrop-blur-md"
           />
-          <div className="relative z-10 w-full max-w-4xl rounded-[32px] sm:rounded-[40px] border-2 border-[#D7E2EA] bg-[#101010] p-6 sm:p-8 text-[#D7E2EA] max-h-[90vh] overflow-y-auto">
+          <div className={`relative z-10 w-full rounded-[32px] sm:rounded-[40px] border-2 border-[#D7E2EA] bg-[#101010] text-[#D7E2EA] max-h-[90svh] overflow-y-auto overscroll-contain ${
+            selectedProject.sites ? 'max-w-6xl p-3 sm:p-6' : 'max-w-4xl p-6 sm:p-8'
+          }`}>
             <button
               onClick={() => setSelectedProject(null)}
               aria-label="Close showcase"
-              className="absolute top-6 right-6 p-2 rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+              className="absolute top-3 right-3 sm:top-5 sm:right-5 p-2 rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors"
             >
               <X size={24} />
             </button>
 
-            <div className="flex items-center gap-3 mb-2">
-              <span className="font-light uppercase tracking-widest text-[#D7E2EA]/60 text-xs sm:text-sm">
-                {selectedProject.category} Showcase
-              </span>
-              <span className="text-white/30">•</span>
-              <span className="text-xs uppercase tracking-wider text-purple-300 font-mono">
-                Project {selectedProject.number}
-              </span>
-            </div>
+            {selectedProject.sites ? (
+              <div className="mb-3 px-1 sm:mb-5 sm:flex sm:items-center sm:justify-between sm:pr-12">
+                <h3 className="text-xl sm:text-3xl font-black uppercase text-white">
+                  {selectedProject.name}
+                </h3>
+                <div className="flex items-center gap-3 text-xs text-white/70">
+                  {selectedProject.sites.length} websites
+                  <button
+                    type="button"
+                    aria-expanded={showDetails}
+                    aria-controls="website-gallery"
+                    onClick={() => setShowDetails(!showDetails)}
+                    className="py-2 text-[#93c5fd] underline underline-offset-4 hover:text-white"
+                  >
+                    {showDetails ? 'Hide details' : 'Show details'}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="font-light uppercase tracking-widest text-[#D7E2EA]/60 text-xs sm:text-sm">
+                    {selectedProject.category} Showcase
+                  </span>
+                  <span className="text-white/30">•</span>
+                  <span className="text-xs uppercase tracking-wider text-purple-300 font-mono">
+                    Project {selectedProject.number}
+                  </span>
+                </div>
 
-            <h3 className="text-3xl sm:text-4xl font-black uppercase text-white mb-2">
-              {selectedProject.name}
-            </h3>
-            <p className="text-sm sm:text-base text-[#D7E2EA]/70 mb-6 font-light">
-              {selectedProject.type}
-            </p>
+                <h3 className="text-3xl sm:text-4xl font-black uppercase text-white mb-2">
+                  {selectedProject.name}
+                </h3>
+                <p className="text-sm sm:text-base text-[#D7E2EA]/70 mb-6 font-light">
+                  {selectedProject.type}
+                </p>
+              </>
+            )}
 
             {selectedProject.work === 'video' ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -191,7 +237,9 @@ export const ProjectsSection: React.FC = () => {
             ) : (
               <>
               {selectedProject.sites && selectedProject.sites.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div id="website-gallery" className={`grid mb-4 ${showDetails
+                  ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'
+                  : 'grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3'}`}>
                   {selectedProject.sites.map((site) => (
                     <a
                       key={site.url}
@@ -200,7 +248,7 @@ export const ProjectsSection: React.FC = () => {
                       rel="noopener noreferrer"
                       className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#60a5fa]/60 transition-colors"
                     >
-                      <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#1e293b] via-[#312e81] to-[#0f172a]">
+                      <div className={`relative aspect-video w-full overflow-hidden bg-[#181818] ${showDetails ? '' : 'max-h-[17svh] sm:max-h-[26svh]'}`}>
                         {site.image ? (
                           <img
                             src={site.image}
@@ -213,31 +261,37 @@ export const ProjectsSection: React.FC = () => {
                             {site.title}
                           </div>
                         )}
-                        <span className="absolute left-3 top-3 rounded-full border border-white/30 bg-black/50 px-2 py-1 text-[9px] uppercase tracking-[0.2em] text-white/90">
+                        <span className={`absolute left-3 top-3 rounded-full border border-white/30 bg-black/50 px-2 py-1 text-[9px] uppercase tracking-[0.2em] text-white/90 ${showDetails ? '' : 'hidden lg:block'}`}>
                           {site.kind}
                         </span>
                       </div>
-                      <div className="flex flex-1 flex-col gap-3 p-4">
-                        <div>
-                          <h4 className="text-lg font-bold uppercase tracking-wide text-white">
-                            {site.title}
-                          </h4>
-                          <p className="mt-1 text-sm font-light text-[#D7E2EA]/70">{site.description}</p>
+                      {!showDetails ? (
+                        <h4 className="flex flex-1 items-center justify-between gap-1 px-2 py-2 text-[10px] font-bold text-white [overflow-wrap:anywhere] min-[360px]:text-[11px] min-[380px]:text-xs sm:p-3 sm:text-sm">
+                          {site.title} <ArrowUpRight className="hidden size-3 shrink-0 text-[#93c5fd] min-[360px]:block sm:size-4" />
+                        </h4>
+                      ) : (
+                        <div className="flex flex-1 flex-col gap-3 p-4">
+                          <div>
+                            <h4 className="text-lg font-bold uppercase tracking-wide text-white">
+                              {site.title}
+                            </h4>
+                            <p className="mt-1 text-sm font-light text-[#D7E2EA]/70">{site.description}</p>
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                            {site.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded-full border border-[#60a5fa]/40 px-2 py-1 text-[9px] uppercase tracking-[0.18em] text-[#60a5fa]"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                          <span className="mt-auto inline-flex items-center gap-1 text-xs font-medium uppercase tracking-widest text-white">
+                            Visit live site <ArrowUpRight size={14} />
+                          </span>
                         </div>
-                        <div className="flex flex-wrap gap-2">
-                          {site.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-full border border-[#60a5fa]/40 px-2 py-1 text-[9px] uppercase tracking-[0.18em] text-[#60a5fa]"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                        <span className="mt-auto inline-flex items-center gap-1 text-xs font-medium uppercase tracking-widest text-white">
-                          Visit live site <ArrowUpRight size={14} />
-                        </span>
-                      </div>
+                      )}
                     </a>
                   ))}
                 </div>
